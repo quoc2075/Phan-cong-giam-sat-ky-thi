@@ -1,0 +1,208 @@
+════════════════════════════════════════════════════════════════════════════════
+                   TÓNG HỢP TOÀN BỘ FILES & HƯỚNG DẪN
+════════════════════════════════════════════════════════════════════════════════
+
+📦 BẠN CÓ TỔNG CỘNG: 21 FILE
+
+═══════════════════════════════════════════════════════════════════════════════
+📄 FILE HƯỚNG DẪN (7 file Markdown/Text)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. START_HERE.txt ⭐⭐⭐
+   └─ Đọc file này TRƯỚC
+   └─ Nó sẽ hướng dẫn bạn tới file khác
+   └─ 2 phút
+
+2. README.md
+   └─ Tóng quan project
+   └─ Kiến trúc, logic, flow
+   └─ 10 phút
+
+3. QUICK_START.md
+   └─ Chạy trong 5 phút
+   └─ Dành cho người nhanh
+   └─ 5 phút
+
+4. HUONG_DAN_SETUP_INTELLIJ.md
+   └─ Setup từ đầu (lần đầu tiên)
+   └─ Chi tiết từng bước
+   └─ 30 phút (setup, không phải chỉ đọc)
+
+5. HUONG_DAN_CHAY_CHUONG_TRINH.md
+   └─ Chạy chi tiết + debug
+   └─ Chuẩn bị file input
+   └─ Troubleshooting
+   └─ 20 phút (setup + chạy)
+
+6. FILE_SUMMARY.md
+   └─ Tóm tắt logic từng file Java
+   └─ Giải thích backtracking
+   └─ Database schema
+   └─ 15 phút (đọc để hiểu)
+
+7. INDEX.md + COPY_PASTE_CHECKLIST.md
+   └─ Danh mục chi tiết
+   └─ Checklist copy-paste
+   └─ 10 phút (reference)
+
+═══════════════════════════════════════════════════════════════════════════════
+🔧 FILE JAVA (14 file)
+═══════════════════════════════════════════════════════════════════════════════
+
+MODEL (4 file) - src/main/java/com/exam/model/
+  1. Invigilator.java       - Cán bộ coi thi
+  2. ExamRoom.java          - Phòng thi
+  3. Assignment.java        - Phân công 1 phòng
+  4. HallMonitor.java       - Giám sát hành lang
+
+DATABASE (1 file) - src/main/java/com/exam/db/
+  5. DatabaseManager.java   - Kết nối MySQL + query
+
+SERVICE (2 file) - src/main/java/com/exam/service/
+  6. ExcelService.java      - Đọc/ghi Excel
+  7. AssignmentService.java - Logic phân công ⭐ (QUAN TRỌNG)
+
+NETWORK (2 file) - src/main/java/com/exam/server/client/
+  8. ExamServer.java        - Server socket
+  9. ExamClient.java        - Client socket
+
+CONFIG (1 file) - ExamSystem/
+  10. pom.xml               - Maven dependencies
+
+════════════════════════════════════════════════════════════════════════════════
+🚀 HƯỚNG ĐẶT NƯỚC VỊ DỰ ĐỘC
+════════════════════════════════════════════════════════════════════════════════
+
+SCENARIO 1: LẦN ĐẦU TIÊN VỚI MAVEN
+  1. Đọc: START_HERE.txt (2 phút)
+  2. Đọc: HUONG_DAN_SETUP_INTELLIJ.md (30 phút)
+  3. Copy code (20 phút)
+  4. Chạy (5 phút)
+  ✓ Thời gian: ~60 phút
+
+SCENARIO 2: BIẾT MAVEN, MUỐN CHẠY NGAY
+  1. Đọc: START_HERE.txt (2 phút)
+  2. Đọc: QUICK_START.md (5 phút)
+  3. Copy code (10 phút)
+  4. Chạy (5 phút)
+  ✓ Thời gian: ~25 phút
+
+SCENARIO 3: GẶP LỖI, CẦN DEBUG
+  1. Đọc: HUONG_DAN_CHAY_CHUONG_TRINH.md (10 phút)
+  2. Xem: Troubleshooting section
+  3. Check: COPY_PASTE_CHECKLIST.md (không quên gì)
+  ✓ Thời gian: ~20 phút
+
+SCENARIO 4: MUỐN HIỂU CODE TRƯỚC KHI CHẠY
+  1. Đọc: README.md (10 phút)
+  2. Đọc: FILE_SUMMARY.md (15 phút)
+  3. Xem code: AssignmentService.java (20 phút)
+  4. Copy & chạy (25 phút)
+  ✓ Thời gian: ~70 phút
+
+════════════════════════════════════════════════════════════════════════════════
+📊 FLOW LOGIC CẢ LỆNH
+════════════════════════════════════════════════════════════════════════════════
+
+CLIENT INPUT (máy A)
+  ├─ n = số phòng (>= 1000)
+  ├─ m = số cán bộ (>= 2*n)
+  ├─ CANBOCOITHI.xlsx (3284 cán bộ)
+  └─ PHONGTHI.xlsx (1500+ phòng)
+       ↓
+SERVER PROCESSING (máy B)
+  ├─ Random n phòng từ file
+  ├─ Random m cán bộ từ file
+  ├─ Validate điều kiện
+  ├─ Phân công (CA 1: random đơn giản / CA > 1: backtracking)
+  ├─ Lưu vào MySQL
+  ├─ Xuất 2 file Excel
+  └─ Gửi file bytes qua socket
+       ↓
+CLIENT OUTPUT (máy A)
+  ├─ DANHSACHPHANCONG.xlsx
+  └─ DANHSACHGIAMSAT.xlsx
+       ↓
+RESULT
+  └─ output/ca_1/, ca_2/, ... (mỗi ca riêng folder)
+
+════════════════════════════════════════════════════════════════════════════════
+⭐ ĐIỂM QUAN TRỌNG - BACKTRACKING LOGIC
+════════════════════════════════════════════════════════════════════════════════
+
+File: AssignmentService.java (dòng ~150-250)
+
+CA 1: Random đơn giản
+  - Shuffle list cán bộ
+  - Lấy 2 cán bộ đầu → phòng 1
+  - Lấy 2 cán bộ tiếp → phòng 2
+  - ...
+
+CA > 1: Backtracking (tránh ca trước)
+  - Với mỗi phòng, query DB: giám thị ca (n-1) của phòng này
+  - Thử từng cặp giám thị chưa dùng
+  - Nếu cặp không trong danh sách "tránh" → gán
+  - Nếu không tìm được → backtrack, thử cặp khác
+  - Nếu hết cả rồi → báo lỗi
+
+Độ phức tạp: O(n * m^2) trong worst case
+  → Với n=1000, m=2500: ~500ms - 2s
+
+════════════════════════════════════════════════════════════════════════════════
+📋 CHECKLIST FINAL
+════════════════════════════════════════════════════════════════════════════════
+
+Trước khi chạy, confirm:
+
+DATABASE:
+  ☐ MySQL running
+  ☐ Database exam_system created
+  ☐ (Bảng tự tạo khi ExamServer.java khởi động)
+
+IDE:
+  ☐ IntelliJ Community Edition
+  ☐ Java 11+ SDK
+  ☐ Maven installed & tích hợp IntelliJ
+
+CODE:
+  ☐ 14 file Java copy vào đúng package
+  ☐ pom.xml replace hoàn toàn
+  ☐ mvn clean compile → BUILD SUCCESS
+
+FILES:
+  ☐ CANBOCOITHI.xlsx (3284 dòng, mà bạn có sẵn)
+  ☐ PHONGTHI.xlsx (1500+ dòng, bạn tạo)
+
+════════════════════════════════════════════════════════════════════════════════
+⚡ QUICK REFERENCE
+════════════════════════════════════════════════════════════════════════════════
+
+Muốn chạy ngay?
+  → QUICK_START.md (5 phút)
+
+Muốn hiểu trước?
+  → README.md (10 phút)
+
+Lần đầu setup?
+  → HUONG_DAN_SETUP_INTELLIJ.md (30 phút)
+
+Gặp lỗi?
+  → HUONG_DAN_CHAY_CHUONG_TRINH.md (debug section)
+
+Muốn hiểu code?
+  → FILE_SUMMARY.md + AssignmentService.java
+
+Không biết copy đâu?
+  → COPY_PASTE_CHECKLIST.md (step-by-step)
+
+════════════════════════════════════════════════════════════════════════════════
+✅ DONE?
+════════════════════════════════════════════════════════════════════════════════
+
+Hãy mở file: START_HERE.txt
+
+Đó là entry point. Nó sẽ hướng dẫn bạn tới đâu tiếp theo.
+
+Good luck! 🍀
+
+════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,10 @@
+target/
+build/
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.DS_Store
+*.class
+output/
